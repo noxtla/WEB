@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinder Land - Responsive & Fijo</title>
+    <!-- Fuentes de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para los iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Reinicio y Estilos Globales --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Nunito', sans-serif; color: #333; background-color: #fff; line-height: 1.6; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        .hidden-section { display: none !important; }
+
+        /* --- Encabezado Fijo (Sticky Header) --- */
+        header {
+            width: 100%;
+            background-color: #fff;
+            border-bottom: 1px solid #eaeaea;
+            position: sticky; /* Hace que el menú se quede pegado al hacer scroll */
+            top: 0;
+            z-index: 9999;
+            transition: all 0.3s ease;
+        }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 20px 20px; display: flex; justify-content: space-between; align-items: center; position: relative; }
+        .left-nav, .right-nav { display: flex; align-items: center; gap: 30px; }
+        .left-nav a { font-size: 13px; font-weight: 700; color: #555; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: color 0.3s; }
+        .left-nav a.active-link { color: #aecb7b; }
+        .left-nav a:hover { color: #aecb7b; }
+        .left-nav i { font-size: 10px; margin-left: 3px; }
+
+        /* --- Estilos para Dropdown normal (CLASSES) --- */
+        .nav-item-dropdown { position: relative; display: flex; align-items: center; }
+        .dropdown-menu { display: none; position: absolute; top: 100%; left: -20px; background-color: #fff; min-width: 220px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); padding: 15px 0; z-index: 200; border-radius: 0 0 5px 5px; margin-top: 15px; }
+        .dropdown-menu.show { display: block; }
+        .dropdown-menu li a { display: block; padding: 12px 30px; font-size: 14px; font-weight: 600; color: #555; text-transform: none; letter-spacing: normal; }
+        .dropdown-menu li a:hover { color: #aecb7b; background-color: #fcfcfc; }
+
+        /* --- Estilos para Mega Menu (PAGES) --- */
+        .mega-menu { display: none; position: absolute; top: 100%; left: -220px; background-color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.08); padding: 35px; z-index: 200; min-width: 750px; justify-content: space-between; border-radius: 0 0 5px 5px; margin-top: 15px; }
+        .mega-menu.show { display: flex; }
+        .mega-column { flex: 1; padding: 0 25px; }
+        .mega-column:first-child { padding-left: 0; }
+        .mega-column:last-child { padding-right: 0; }
+        .mega-column h4 { color: #f7941d; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; border-bottom: 1px solid #eaeaea; padding-bottom: 15px; margin-bottom: 15px; }
+        .mega-column ul li a { display: block; padding: 10px 0; font-size: 13px; color: #555; font-weight: 600; text-transform: none; letter-spacing: normal; transition: color 0.3s; }
+        .mega-column ul li a:hover { color: #aecb7b; background: none; padding-left: 5px; }
+
+        /* Logo colgante */
+        .logo-wrapper { position: absolute; top: 0; left: 50%; transform: translateX(-50%); background-color: #fff; padding: 10px 40px 15px 40px; border-radius: 0 0 40px 40px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); text-align: center; line-height: 1.1; cursor: pointer; transition: all 0.3s ease; }
+        .logo-sun { font-size: 22px; color: #f7941d; margin-bottom: 2px; }
+        .logo-kinder { font-size: 20px; font-weight: 700; color: #f7941d; letter-spacing: 2px; }
+        .logo-land { font-size: 20px; font-weight: 700; color: #aecb7b; letter-spacing: 2px; }
+
+        /* Redes sociales y botón */
+        .social-icons { display: flex; gap: 8px; }
+        .social-icons a { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; transition: opacity 0.3s ease; }
+        .social-icons a:hover { opacity: 0.8; }
+        .social-icons a.icon-ig { background-color: #517fa4; }
+        .social-icons a.icon-fb { background-color: #3b5998; }
+        .social-icons a.icon-tw { background-color: #00aced; }
+        .social-icons a.icon-gp { background-color: #dd4b39; }
+        .contact-btn { border: 1.5px solid #aecb7b; color: #aecb7b; font-size: 11px; font-weight: 700; padding: 10px 22px; border-radius: 20px; letter-spacing: 1px; transition: all 0.3s ease; white-space: nowrap; }
+        .contact-btn:hover { background-color: #aecb7b; color: #fff; }
+
+        /* =========================================
+           VISTA HOME
+           ========================================= */
+        #home-hero { background-color: #f9f9f9; position: relative; padding: 100px 0 120px 0; min-height: 550px; display: flex; align-items: center; }
+        .hero-inner-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 10; width: 100%; }
+        .home-text { flex: 1; padding-right: 40px; }
+        .home-text h1 { font-family: 'Lora', serif; font-size: 48px; color: #1a1a1a; line-height: 1.2; margin-bottom: 20px; }
+        .home-text p { color: #888; font-size: 16px; margin-bottom: 40px; }
+        .btn-orange { background-color: #f7941d; color: #fff; padding: 12px 35px; border-radius: 30px; font-weight: 700; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; box-shadow: 0 4px 10px rgba(247, 148, 29, 0.3); transition: background-color 0.3s; display: inline-block; cursor: pointer; border: none;}
+        .btn-orange:hover { background-color: #e08316; }
+        .home-image { flex: 1.2; text-align: right; position: relative; }
+        .home-image img { max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+
+        .slider-dots { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 15px; z-index: 20; }
+        .slider-dots span { width: 25px; height: 25px; background-color: #4a5568; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; cursor: pointer; border-radius: 8px; clip-path: polygon(50% 0%, 80% 10%, 100% 35%, 100% 70%, 80% 90%, 50% 100%, 20% 90%, 0% 70%, 0% 35%, 20% 10%); }
+        .slider-dots span.active { background-color: #f7941d; }
+
+        /* Integración Perfecta de la Ola */
+        .wave-bottom { position: absolute; bottom: -1px; /* Evita cualquier línea fantasma */ left: 0; width: 100%; overflow: hidden; line-height: 0; z-index: 10; }
+        .wave-bottom svg { display: block; width: calc(100% + 1.3px); height: 45px; } /* Altura reducida para que se funda suavemente */
+        .wave-bottom .shape-fill { fill: #FFFFFF; }
+
+        /* --- Sección Our Classes --- */
+        .classes-section { background-color: #fff; padding: 40px 0 80px 0; /* Padding superior reducido para apegarse a la ola */ position: relative; z-index: 11; }
+        .container-classes { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .classes-title { font-family: 'Lora', serif; font-size: 38px; color: #1a1a1a; margin-bottom: 40px; text-align: left; }
+        .classes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+        .class-card { background-color: #fff; display: flex; flex-direction: column; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-radius: 5px; overflow: hidden; }
+        .class-card img { width: 100%; height: 380px; object-fit: cover; display: block; }
+        .class-info-bar { display: flex; background-color: #3b3f42; height: 85px; }
+        .class-text-box { flex: 1; padding: 18px 25px; display: flex; flex-direction: column; justify-content: center; }
+        .class-text-box h3 { font-family: 'Lora', serif; color: #fff; font-size: 22px; font-weight: 600; line-height: 1.2; }
+        .class-text-box p { color: #ccc; font-size: 13px; }
+        .class-btn { width: 180px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); margin-left: -25px; position: relative; z-index: 2; cursor: pointer; transition: opacity 0.3s; }
+        .class-btn:hover { opacity: 0.9; }
+        .green-polygon { background-color: #92b545; }
+        .orange-polygon { background-color: #f7941d; }
+        .blue-polygon { background-color: #79a2f2; }
+        .purple-polygon { background-color: #a47cd4; }
+
+        /* --- Sección About Us --- */
+        .about-us-section { display: flex; width: 100%; margin-top: 40px; background-color: #fff; position: relative; overflow: hidden; min-height: 550px; }
+        .about-image { width: 50%; position: relative; }
+        .about-image img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; }
+        .about-text-container { width: 55%; margin-left: -5%; background-color: #f2f6f9; clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%); display: flex; align-items: center; padding: 80px 100px 80px 12%; position: relative; z-index: 2; }
+        .about-text-content { max-width: 550px; }
+        .about-text-content h2 { font-family: 'Lora', serif; font-size: 38px; color: #111; margin-bottom: 25px; }
+        .about-tabs { display: flex; flex-wrap: wrap; gap: 25px; margin-bottom: 30px; border-bottom: 1px solid #e0e0e0; }
+        .about-tabs span { font-size: 11px; font-weight: 700; color: #999; cursor: pointer; padding-bottom: 12px; letter-spacing: 1px; position: relative; transition: color 0.3s; }
+        .about-tabs span:hover, .about-tabs span.active { color: #aecb7b; }
+        .about-tabs span.active::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background-color: #aecb7b; }
+        .about-text-content p { color: #777; font-size: 14px; line-height: 1.8; margin-bottom: 40px; }
+
+        /* --- Sección Counter --- */
+        .counter-section { background-color: #8da456; background-image: radial-gradient(circle, rgba(0,0,0,0.035) 2px, transparent 2px), radial-gradient(circle, rgba(0,0,0,0.035) 2px, transparent 2px); background-size: 40px 40px; background-position: 0 0, 20px 20px; padding: 60px 0; color: #fff; }
+        .counter-container { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; }
+        .counter-item { flex: 1; text-align: center; border-right: 1px solid rgba(255, 255, 255, 0.2); padding: 10px 0; }
+        .counter-item:last-child { border-right: none; }
+        .counter-number { font-family: 'Lora', serif; font-size: 64px; font-weight: 700; line-height: 1; margin-bottom: 5px; display: flex; justify-content: center; align-items: flex-start; }
+        .counter-number sup { font-size: 32px; margin-top: 5px; font-weight: 600; }
+        .counter-label { font-family: 'Lora', serif; font-size: 15px; font-weight: 600; letter-spacing: 0.5px; }
+
+        /* Botón Scroll to top */
+        .scroll-top-btn { position: fixed; bottom: 30px; right: 30px; width: 40px; height: 40px; background-color: #92b545; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.1); z-index: 999; font-size: 12px; }
+
+        /* =========================================
+           VISTA GALLERY
+           ========================================= */
+        .gallery-banner { position: relative; width: 100%; height: 250px; background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; }
+        .gallery-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(80, 100, 120, 0.4); }
+        .gallery-header-content { position: relative; z-index: 10; text-align: center; color: #fff; margin-top: 20px; }
+        .gallery-header-content h1 { font-size: 42px; font-family: 'Lora', serif; font-weight: 600; margin-bottom: 5px; }
+        .breadcrumbs { font-size: 14px; font-weight: 400; color: #4da6e7; background-color: #fff; position: absolute; bottom: -80px; left: 50%; transform: translateX(-50%); padding: 10px 0; width: 100vw; border-bottom: 1px solid #eaeaea; }
+        .breadcrumbs a { color: #4da6e7; }
+        .breadcrumbs a:hover { text-decoration: underline; }
+        .breadcrumbs span { color: #333; }
+        .gallery-container { max-width: 1000px; margin: 120px auto 60px auto; padding: 0 20px; text-align: center; }
+        .gallery-title { font-size: 32px; font-family: 'Lora', serif; font-weight: 600; color: #111; margin-bottom: 30px; }
+        .gallery-filters { display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; gap: 0px; }
+        .filter-btn { border: 1px solid #eaeaea; background-color: #fff; color: #aaa; font-size: 11px; font-weight: 700; padding: 12px 25px; cursor: pointer; letter-spacing: 1px; transition: all 0.3s ease; }
+        .filter-btn.active { background-color: #aecb7b; color: #fff; border-color: #aecb7b; }
+        .filter-btn:hover:not(.active) { background-color: #fafafa; color: #777; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .gallery-item { overflow: hidden; position: relative; display: block; }
+        .gallery-item img { width: 100%; height: 300px; object-fit: cover; display: block; transition: transform 0.5s ease; }
+        .gallery-item:hover img { transform: scale(1.05); }
+        .gallery-item.hidden { display: none; }
+
+
+        /* =========================================
+           RESPONSIVE WEB DESIGN (MEDIA QUERIES)
+           ========================================= */
+
+        /* Pantallas medianas (Tablets) */
+        @media (max-width: 1024px) {
+            .hero-inner-container { flex-direction: column-reverse; text-align: center; gap: 40px; }
+            .home-text { padding-right: 0; }
+            .slider-dots { display: none; } /* Ocultar dots en tablet/móvil para limpiar UI */
+            .mega-menu { left: -100px; min-width: 600px; }
+            .about-us-section { flex-direction: column; }
+            .about-image { width: 100%; height: 400px; }
+            .about-image img { position: relative; }
+            .about-text-container { width: 100%; margin-left: 0; clip-path: none; padding: 60px 40px; }
+        }
+
+        /* Pantallas pequeñas (Móviles) */
+        @media (max-width: 768px) {
+            header { position: relative; } /* En móvil el sticky puede ocupar mucho espacio, lo hacemos normal */
+            .nav-container { flex-direction: column; gap: 15px; padding-top: 80px; }
+            .logo-wrapper { border-radius: 15px; padding: 10px 20px; top: 10px; }
+            .left-nav, .right-nav { flex-wrap: wrap; justify-content: center; gap: 15px; }
+
+            /* Ajustes Menús Desplegables Móvil */
+            .mega-menu { position: static; min-width: 100%; flex-direction: column; gap: 20px; padding: 20px; box-shadow: none; border: 1px solid #eee; }
+            .dropdown-menu { position: static; min-width: 100%; box-shadow: none; border: 1px solid #eee; }
+
+            .home-text h1 { font-size: 36px; }
+            .classes-grid { grid-template-columns: 1fr; }
+            .counter-container { flex-direction: column; }
+            .counter-item { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding: 30px 0; width: 100%; }
+
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación Fija -->
+    <header id="main-header">
+        <div class="nav-container">
+            <nav class="left-nav">
+                <a id="nav-home" class="active-link">HOME</a>
+
+                <!-- Dropdown Simple: CLASSES -->
+                <div class="nav-item-dropdown" id="dropdown-classes-container">
+                    <a id="nav-classes-btn">CLASSES <i class="fas fa-chevron-down" id="dropdown-classes-icon"></i></a>
+                    <ul class="dropdown-menu" id="dropdown-classes-menu">
+                        <li><a href="#">Little Lambs</a></li>
+                        <li><a href="#">Bouncy Bears</a></li>
+                        <li><a href="#">Tenderhearts</a></li>
+                        <li><a href="#">Shining Stars</a></li>
+                    </ul>
+                </div>
+
+                <a id="nav-gallery">GALLERY</a>
+
+                <!-- Mega Menu: PAGES -->
+                <div class="nav-item-dropdown" id="dropdown-pages-container">
+                    <a id="nav-pages-btn">PAGES <i class="fas fa-chevron-down" id="dropdown-pages-icon"></i></a>
+
+                    <div class="mega-menu" id="mega-menu-pages">
+                        <div class="mega-column">
+                            <h4>PAGES 1</h4>
+                            <ul>
+                                <li><a href="#">About Us</a></li>
+                                <li><a href="#">Teachers</a></li>
+                                <li><a href="#">Single Teacher</a></li>
+                                <li><a href="#">Classes</a></li>
+                                <li><a href="#">Single Class</a></li>
+                                <li><a href="#">Blog</a></li>
+                                <li><a href="#">Single Post</a></li>
+                                <li><a href="#">FAQs</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="mega-column">
+                            <h4>PAGES 2</h4>
+                            <ul>
+                                <li><a href="#">404 Page</a></li>
+                                <li><a href="#">503 Page</a></li>
+                                <li><a href="#">Coming soon</a></li>
+                                <li><a href="#">Maintenance</a></li>
+                                <li><a href="#">Site map</a></li>
+                                <li><a href="#">Privacy Policy</a></li>
+                                <li><a href="#">Contacts</a></li>
+                                <li><a href="#">Search Results</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="mega-column">
+                            <h4>ELEMENTS</h4>
+                            <ul>
+                                <li><a href="#">Buttons</a></li>
+                                <li><a href="#">Grid</a></li>
+                                <li><a href="#">Forms</a></li>
+                                <li><a href="#">Progress bars</a></li>
+                                <li><a href="#">Tabs & accordions</a></li>
+                                <li><a href="#">Tables</a></li>
+                                <li><a href="#">Typography</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </nav>
+
+            <div class="logo-wrapper" id="nav-logo">
+                <div class="logo-sun"><i class="far fa-sun"></i></div>
+                <div class="logo-kinder">KINDER</div>
+                <div class="logo-land">LAND</div>
+            </div>
+
+            <div class="right-nav">
+                <div class="social-icons">
+                    <a href="#" class="icon-ig"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="icon-fb"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="icon-tw"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="icon-gp"><i class="fab fa-google-plus-g"></i></a>
+                </div>
+                <a href="#" class="contact-btn">CONTACT US</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= VISTA HOME ================= -->
+    <div id="home-view">
+
+        <!-- Banner Principal -->
+        <section id="home-hero">
+            <div class="hero-inner-container">
+                <div class="home-text">
+                    <h1>Welcoming Place<br>for Every Kid</h1>
+                    <p>Great experience and progress for your child.</p>
+                    <button class="btn-orange">READ MORE</button>
+                </div>
+                <div class="home-image">
+                    <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="Niños felices">
+                </div>
+            </div>
+            <div class="slider-dots">
+                <span class="active">1</span>
+                <span>2</span>
+                <span>3</span>
+            </div>
+
+            <!-- Integración perfecta de la Ola -->
+            <div class="wave-bottom">
+                <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,111.47,192.39,92.31,236.4,78.53,281.33,65.65,321.39,56.44Z" class="shape-fill"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Sección Our Classes (Unida visualmente al hero) -->
+        <section class="classes-section">
+            <div class="container-classes">
+                <h2 class="classes-title">Our Classes</h2>
+                <div class="classes-grid">
+                    <div class="class-card">
+                        <img src="https://images.unsplash.com/photo-1602958169956-a28d542c8d23?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Little Lambs">
+                        <div class="class-info-bar">
+                            <div class="class-text-box">
+                                <h3>Little Lambs</h3>
+                                <p>(12-24 Months old)</p>
+                            </div>
+                            <div class="class-btn green-polygon">SEE MORE</div>
+                        </div>
+                    </div>
+                    <div class="class-card">
+                        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bouncy Bears">
+                        <div class="class-info-bar">
+                            <div class="class-text-box">
+                                <h3>Bouncy Bears</h3>
+                                <p>(2-3 Years old)</p>
+                            </div>
+                            <div class="class-btn orange-polygon">SEE MORE</div>
+                        </div>
+                    </div>
+                    <div class="class-card">
+                         <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Tender Hearts">
+                         <div class="class-info-bar">
+                            <div class="class-text-box">
+                                <h3>Tender Hearts</h3>
+                                <p>(3-4 Years old)</p>
+                            </div>
+                            <div class="class-btn blue-polygon">SEE MORE</div>
+                        </div>
+                    </div>
+                    <div class="class-card">
+                         <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Shining Stars">
+                         <div class="class-info-bar">
+                            <div class="class-text-box">
+                                <h3>Shining Stars</h3>
+                                <p>(4-5 Years old)</p>
+                            </div>
+                            <div class="class-btn purple-polygon">SEE MORE</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección About Us -->
+        <section class="about-us-section">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1588075592446-265fd1e6e76f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Aula de preescolar">
+            </div>
+            <div class="about-text-container">
+                <div class="about-text-content">
+                    <h2>About Us</h2>
+                    <div class="about-tabs" id="about-tabs">
+                        <span class="active">OUR MISSION</span>
+                        <span>OUR COMMITMENT</span>
+                        <span>OUR APPROACH</span>
+                    </div>
+                    <p>Our mission as kindergarten teachers is to give our students a hands-on learning experience. We believe that at a place where all students are expected to grow and learn, every child deserves the best education!</p>
+                    <button class="btn-orange">READ MORE</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Counter -->
+        <section class="counter-section">
+            <div class="counter-container">
+                <div class="counter-item">
+                    <div class="counter-number">12</div>
+                    <div class="counter-label">Teachers</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-number">07</div>
+                    <div class="counter-label">Classes</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-number">250</div>
+                    <div class="counter-label">Children</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-number">100<sup>%</sup></div>
+                    <div class="counter-label">Satisfied Parents</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <i class="fas fa-chevron-up"></i>
+        </div>
+    </div>
+
+    <!-- ================= VISTA GALLERY ================= -->
+    <div id="gallery-view" class="hidden-section">
+        <section class="gallery-banner">
+            <div class="gallery-overlay"></div>
+            <div class="gallery-header-content">
+                <h1>Gallery</h1>
+                <div class="breadcrumbs">
+                    <a id="bread-home" href="#" style="cursor:pointer;">Home</a> &gt; <span>Gallery</span>
+                </div>
+            </div>
+        </section>
+        <main class="gallery-container">
+            <h2 class="gallery-title">A Few Moments from Our Life</h2>
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">ALL</button>
+                <button class="filter-btn" data-filter="classes">CLASSES</button>
+                <button class="filter-btn" data-filter="education">EDUCATION</button>
+            </div>
+            <div class="gallery-grid" id="gallery">
+                <div class="gallery-item all education">
+                    <img src="https://images.unsplash.com/photo-1544281699-2a93322b621e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Madre y bebé sonriendo">
+                </div>
+                <div class="gallery-item all classes">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Clase con niños y maestra">
+                </div>
+                <div class="gallery-item all education">
+                    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Niños dibujando">
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts unificados -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            // --- Lógica del menú desplegable simple (CLASSES) ---
+            const navClassesBtn = document.getElementById('nav-classes-btn');
+            const dropdownClassesMenu = document.getElementById('dropdown-classes-menu');
+            const dropdownClassesIcon = document.getElementById('dropdown-classes-icon');
+
+            navClassesBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                dropdownClassesMenu.classList.toggle('show');
+                navClassesBtn.classList.toggle('active-link');
+
+                if(megaMenuPages.classList.contains('show')) {
+                    megaMenuPages.classList.remove('show');
+                    navPagesBtn.classList.remove('active-link');
+                    dropdownPagesIcon.classList.remove('fa-chevron-up');
+                    dropdownPagesIcon.classList.add('fa-chevron-down');
+                }
+
+                if(dropdownClassesMenu.classList.contains('show')) {
+                    dropdownClassesIcon.classList.remove('fa-chevron-down');
+                    dropdownClassesIcon.classList.add('fa-chevron-up');
+                } else {
+                    dropdownClassesIcon.classList.remove('fa-chevron-up');
+                    dropdownClassesIcon.classList.add('fa-chevron-down');
+                }
+            });
+
+            // --- Lógica del Mega Menu (PAGES) ---
+            const navPagesBtn = document.getElementById('nav-pages-btn');
+            const megaMenuPages = document.getElementById('mega-menu-pages');
+            const dropdownPagesIcon = document.getElementById('dropdown-pages-icon');
+
+            navPagesBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                megaMenuPages.classList.toggle('show');
+                navPagesBtn.classList.toggle('active-link');
+
+                if(dropdownClassesMenu.classList.contains('show')) {
+                    dropdownClassesMenu.classList.remove('show');
+                    navClassesBtn.classList.remove('active-link');
+                    dropdownClassesIcon.classList.remove('fa-chevron-up');
+                    dropdownClassesIcon.classList.add('fa-chevron-down');
+                }
+
+                if(megaMenuPages.classList.contains('show')) {
+                    dropdownPagesIcon.classList.remove('fa-chevron-down');
+                    dropdownPagesIcon.classList.add('fa-chevron-up');
+                } else {
+                    dropdownPagesIcon.classList.remove('fa-chevron-up');
+                    dropdownPagesIcon.classList.add('fa-chevron-down');
+                }
+            });
+
+            // Cerrar menús al hacer clic fuera
+            document.addEventListener('click', function(e) {
+                if (!navClassesBtn.contains(e.target) && !dropdownClassesMenu.contains(e.target)) {
+                    dropdownClassesMenu.classList.remove('show');
+                    navClassesBtn.classList.remove('active-link');
+                    dropdownClassesIcon.classList.remove('fa-chevron-up');
+                    dropdownClassesIcon.classList.add('fa-chevron-down');
+                }
+                if (!navPagesBtn.contains(e.target) && !megaMenuPages.contains(e.target)) {
+                    megaMenuPages.classList.remove('show');
+                    navPagesBtn.classList.remove('active-link');
+                    dropdownPagesIcon.classList.remove('fa-chevron-up');
+                    dropdownPagesIcon.classList.add('fa-chevron-down');
+                }
+            });
+
+            // --- Lógica de Navegación (SPA) ---
+            const navHome = document.getElementById('nav-home');
+            const navGallery = document.getElementById('nav-gallery');
+            const navLogo = document.getElementById('nav-logo');
+            const breadHome = document.getElementById('bread-home');
+
+            const viewHome = document.getElementById('home-view');
+            const viewGallery = document.getElementById('gallery-view');
+
+            function showHome() {
+                viewHome.classList.remove('hidden-section');
+                viewGallery.classList.add('hidden-section');
+                navHome.classList.add('active-link');
+                navGallery.classList.remove('active-link');
+                window.scrollTo(0,0);
+            }
+
+            function showGallery() {
+                viewGallery.classList.remove('hidden-section');
+                viewHome.classList.add('hidden-section');
+                navGallery.classList.add('active-link');
+                navHome.classList.remove('active-link');
+                window.scrollTo(0,0);
+            }
+
+            navHome.addEventListener('click', showHome);
+            navLogo.addEventListener('click', showHome);
+            breadHome.addEventListener('click', showHome);
+            navGallery.addEventListener('click', showGallery);
+
+            // --- Lógica de Filtros de la Galería ---
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    document.querySelector('.filter-btn.active').classList.remove('active');
+                    button.classList.add('active');
+                    const filterValue = button.getAttribute('data-filter');
+
+                    galleryItems.forEach(item => {
+                        if (filterValue === 'all' || item.classList.contains(filterValue)) {
+                            item.classList.remove('hidden');
+                        } else {
+                            item.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // --- Lógica de Pestañas (Tabs) en "About Us" ---
+            const aboutTabs = document.querySelectorAll('#about-tabs span');
+            aboutTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelector('#about-tabs span.active').classList.remove('active');
+                    tab.classList.add('active');
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>

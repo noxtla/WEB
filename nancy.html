@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Group</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- Reset & Variables --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        :root {
+            --primary-green: #82b440;
+            --primary-green-hover: #73a038;
+            --text-dark: #222222;
+            --text-gray: #777777;
+            --border-light: #eaeaea;
+            --bg-light: #f9f9f9;
+        }
+
+        /* --- Top Bar --- */
+        .top-bar {
+            display: flex;
+            justify-content: flex-end; /* Alinea el contenido a la derecha */
+            align-items: center;
+            padding: 15px 5%;
+            border-bottom: 1px solid var(--border-light);
+            background-color: #ffffff;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 40px;
+        }
+
+        .info-block {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-block i {
+            color: var(--primary-green);
+            font-size: 24px;
+        }
+
+        .info-text {
+            font-size: 12px;
+            line-height: 1.4;
+            color: var(--text-gray);
+            text-align: left;
+        }
+
+        .info-text strong {
+            color: var(--text-dark);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* --- Navigation Bar --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            color: var(--primary-green);
+            font-size: 32px;
+        }
+
+        .logo-text {
+            color: var(--text-dark);
+            line-height: 1.1;
+            font-size: 18px;
+        }
+
+        .logo-text strong {
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-green);
+        }
+
+        .nav-links a.active {
+            color: var(--primary-green);
+        }
+
+        .nav-links i {
+            font-size: 10px;
+            color: var(--text-gray);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-links li:hover i {
+            transform: rotate(180deg);
+            color: var(--primary-green);
+        }
+
+        .btn-quote-outline {
+            padding: 12px 24px;
+            border: 2px solid var(--text-dark);
+            background-color: transparent;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-quote-outline:hover {
+            background-color: var(--text-dark);
+            color: #ffffff;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            min-height: 500px;
+            background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1542044801-38d3ef718664?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            padding-left: 10%;
+            max-width: 60%;
+            color: #ffffff;
+            z-index: 10;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            font-weight: 700;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUpFade 0.8s ease forwards 0.3s;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 35px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUpFade 0.8s ease forwards 0.6s;
+        }
+
+        .btn-quote-solid {
+            display: inline-flex;
+            align-items: center;
+            padding: 15px 32px;
+            background-color: var(--primary-green);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            border-radius: 2px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUpFade 0.8s ease forwards 0.9s;
+        }
+
+        .btn-quote-solid i {
+            margin-left: 10px;
+            font-size: 12px;
+        }
+
+        .btn-quote-solid:hover {
+            background-color: var(--primary-green-hover);
+            transform: translateY(-2px) !important;
+        }
+
+        /* --- Slider Controls --- */
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(51, 51, 51, 0.6);
+            border: none;
+            color: #ffffff;
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s ease;
+            z-index: 20;
+        }
+
+        .slider-arrow:hover {
+            background-color: var(--primary-green);
+        }
+
+        .slider-arrow.left {
+            left: 5%;
+        }
+
+        .slider-arrow.right {
+            right: 5%;
+        }
+
+        /* --- Stats Section (Counter) --- */
+        .stats-section {
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1556761175-5973dc0f32d7?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+            background-attachment: fixed;
+            padding: 80px 5%;
+            color: #ffffff;
+        }
+
+        .stats-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(34, 34, 34, 0.85);
+            z-index: 1;
+        }
+
+        .stats-container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-box {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .stat-box i {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .stat-box h3 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .stat-box p {
+            font-size: 16px;
+            font-weight: 400;
+            color: #dcdcdc;
+        }
+
+        /* --- Animations --- */
+        @keyframes slideUpFade {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive basics */
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 36px; }
+            .top-bar { justify-content: center; padding: 15px 5%; }
+            .contact-info { flex-direction: column; gap: 15px; align-items: center; }
+            .info-block { flex-direction: column; text-align: center; }
+            .info-text { text-align: center; }
+        }
+
+        @media (max-width: 768px) {
+            .stats-container { gap: 50px; }
+            .stat-box { flex: 1 1 40%; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="contact-info">
+            <div class="info-block">
+                <i class="far fa-clock"></i>
+                <div class="info-text">
+                    <strong>Mon - Sat: 9:00-18:00</strong><br>
+                    <span>Sunday CLOSED</span>
+                </div>
+            </div>
+            <div class="info-block">
+                <i class="fas fa-map-marker-alt"></i>
+                <div class="info-text">
+                    <strong>267 Park Avenue</strong><br>
+                    <span>New York, NY 90210</span>
+                </div>
+            </div>
+            <div class="info-block">
+                <i class="fas fa-phone-alt"></i>
+                <div class="info-text">
+                    <strong>1-800-1234-5671</strong><br>
+                    <span>info@demolink.org</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <i class="fas fa-shield-alt logo-icon"></i>
+            <div class="logo-text">
+                <strong>Insurance</strong><br>Group
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Cases <i class="fas fa-chevron-down"></i></a></li>
+            <li><a href="#">Blog <i class="fas fa-chevron-down"></i></a></li>
+            <li><a href="#">Pages <i class="fas fa-chevron-down"></i></a></li>
+            <li><a href="#">Contacts</a></li>
+        </ul>
+
+        <a href="#" class="btn-quote-outline">Get A Quote</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="heroSlider">
+        <!-- Left Arrow -->
+        <button class="slider-arrow left" id="prevBtn"><i class="fas fa-arrow-left"></i></button>
+
+        <div class="hero-content">
+            <h1 id="heroTitle">Act Confidently With Our<br>Insurance Policy</h1>
+            <p id="heroSubtitle">We can insure you from any kind of trouble</p>
+            <a href="#" class="btn-quote-solid" id="heroBtn">Get A Quote <i class="fas fa-chevron-right"></i></a>
+        </div>
+
+        <!-- Right Arrow -->
+        <button class="slider-arrow right" id="nextBtn"><i class="fas fa-arrow-right"></i></button>
+    </section>
+
+    <!-- Sección de relleno para forzar el scroll -->
+    <section style="padding: 150px 5%; text-align: center; background-color: #ffffff;">
+        <h2 style="font-size: 28px; color: #222222; margin-bottom: 20px;">About Us</h2>
+        <p style="color: #777777; max-width: 600px; margin: 0 auto; line-height: 1.6;">The professionals at InsuranceGroup Insurance Company are experts in their fields and will help you design solutions that fit your needs. Scroll down to see our statistics.</p>
+    </section>
+
+    <!-- Sección de Estadísticas (Counter) -->
+    <section class="stats-section" id="stats">
+        <div class="stats-overlay"></div>
+        <div class="stats-container">
+
+            <div class="stat-box">
+                <i class="far fa-handshake"></i>
+                <h3 class="counter" data-target="1450">0</h3>
+                <p>Happy Clients</p>
+            </div>
+
+            <div class="stat-box">
+                <i class="fas fa-file-contract"></i>
+                <h3 class="counter" data-target="23">0</h3>
+                <p>Insurance Products</p>
+            </div>
+
+            <div class="stat-box">
+                <i class="fas fa-hiking"></i>
+                <h3 class="counter" data-target="10">0</h3>
+                <p>Years of Experience</p>
+            </div>
+
+            <div class="stat-box">
+                <i class="fas fa-user-tie"></i>
+                <h3 class="counter" data-target="196">0</h3>
+                <p>Professional Agents</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- JavaScript para animaciones e interactividad básica -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // --- Animación del Slider ---
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const heroSlider = document.getElementById('heroSlider');
+            const heroTitle = document.getElementById('heroTitle');
+            const heroSubtitle = document.getElementById('heroSubtitle');
+            const heroBtn = document.getElementById('heroBtn');
+
+            const slides = [
+                {
+                    image: "url('https://images.unsplash.com/photo-1542044801-38d3ef718664?q=80&w=1920&auto=format&fit=crop')",
+                    title: "Act Confidently With Our<br>Insurance Policy",
+                    subtitle: "We can insure you from any kind of trouble"
+                },
+                {
+                    image: "url('https://images.unsplash.com/photo-1573497620053-ea5300f94f21?q=80&w=1920&auto=format&fit=crop')",
+                    title: "Protect Your Family's<br>Future Today",
+                    subtitle: "Reliable coverage for peace of mind"
+                }
+            ];
+
+            let currentSlide = 0;
+
+            function triggerAnimations() {
+                heroTitle.style.animation = 'none';
+                heroSubtitle.style.animation = 'none';
+                heroBtn.style.animation = 'none';
+                void heroTitle.offsetWidth;
+                heroTitle.style.animation = 'slideUpFade 0.8s ease forwards 0.2s';
+                heroSubtitle.style.animation = 'slideUpFade 0.8s ease forwards 0.4s';
+                heroBtn.style.animation = 'slideUpFade 0.8s ease forwards 0.6s';
+            }
+
+            function updateSlide(index) {
+                heroSlider.style.background = `linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.3)), ${slides[index].image} no-repeat center center/cover`;
+                heroTitle.innerHTML = slides[index].title;
+                heroSubtitle.innerHTML = slides[index].subtitle;
+                triggerAnimations();
+            }
+
+            nextBtn.addEventListener('click', () => {
+                currentSlide = (currentSlide + 1) % slides.length;
+                updateSlide(currentSlide);
+            });
+
+            prevBtn.addEventListener('click', () => {
+                currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                updateSlide(currentSlide);
+            });
+
+            // --- Animación de los Números (Counters) al hacer Scroll ---
+            const counters = document.querySelectorAll('.counter');
+            const statsSection = document.querySelector('.stats-section');
+            let animated = false;
+
+            const observerOptions = {
+                root: null,
+                threshold: 0.5
+            };
+
+            const statsObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !animated) {
+                        animated = true;
+
+                        counters.forEach(counter => {
+                            const updateCount = () => {
+                                const target = +counter.getAttribute('data-target');
+                                const count = +counter.innerText;
+
+                                const speed = 100;
+                                const inc = target / speed;
+
+                                if (count < target) {
+                                    counter.innerText = Math.ceil(count + inc);
+                                    setTimeout(updateCount, 15);
+                                } else {
+                                    counter.innerText = target;
+                                }
+                            };
+                            updateCount();
+                        });
+
+                        observer.unobserve(statsSection);
+                    }
+                });
+            }, observerOptions);
+
+            if (statsSection) {
+                statsObserver.observe(statsSection);
+            }
+        });
+    </script>
+</body>
+</html>
